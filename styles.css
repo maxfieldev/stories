@@ -1,0 +1,241 @@
+/* ---------- Base size follows the device ----------
+   Everything below is in rem/em, so it scales with the root size.
+   On iPhone/iPad (and Safari on Mac), -apple-system-body follows the
+   system Text Size setting. Elsewhere it follows the browser's font size. */
+html { font-size: 100%; }
+@supports (font: -apple-system-body) {
+  html { font: -apple-system-body; }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+:root {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --text: #2a2622;
+  --muted: #6f665c;
+  --accent: #8a2b2b;
+  --border: #e3dccd;
+  --shadow: 0 1px 3px rgba(60, 40, 20, .08), 0 4px 14px rgba(60, 40, 20, .06);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --reader-scale: 1;        /* set by the A− / A+ buttons */
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #1b1a18;
+  --surface: #252320;
+  --text: #e8e2d6;
+  --muted: #a69d8f;
+  --accent: #e0a58f;
+  --border: #3a3631;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1a18;
+    --surface: #252320;
+    --text: #e8e2d6;
+    --muted: #a69d8f;
+    --accent: #e0a58f;
+    --border: #3a3631;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.muted { color: var(--muted); }
+
+/* ---------- Login ---------- */
+#login {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: 1.5rem;
+}
+.login-card {
+  width: 100%; max-width: 22rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.login-card h1 { font-family: var(--serif); font-weight: 600; font-size: 2rem; margin: 0 0 .25rem; }
+.login-card p { margin: 0 0 1.25rem; }
+.pw-wrap { position: relative; margin-bottom: .75rem; }
+#password {
+  display: block;
+  width: 100%;
+  font-size: max(1rem, 16px);   /* 16px+ stops iOS from zooming in */
+  padding: .85rem 4.75rem .85rem 1rem;   /* room for the Show button */
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: var(--bg);
+  color: var(--text);
+}
+.pw-toggle {
+  position: absolute; top: 50%; right: .3rem;
+  transform: translateY(-50%);
+  min-width: 4rem; min-height: 2.5rem;
+  padding: 0 .75rem;
+  border: 0; border-radius: .45rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: .95rem; font-weight: 600;
+}
+.pw-toggle:focus-visible { outline: 2px solid var(--accent); }
+.login-card input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.login-card button[type="submit"] {
+  width: 100%;
+  padding: .85rem 1rem;
+  border: 0; border-radius: .6rem;
+  background: var(--accent); color: var(--surface);
+  font-weight: 600; font-size: 1.05rem;
+}
+.login-card button:disabled { opacity: .6; }
+.error { color: #b3261e; margin: 1rem 0 0 !important; font-size: .95rem; }
+:root[data-theme="dark"] .error { color: #f2b8b5; }
+
+/* ---------- Menu ---------- */
+#menu { padding: 1.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.menu-inner { max-width: 40rem; margin: 0 auto; }
+.menu-header { display: flex; align-items: center; justify-content: space-between; margin: .5rem 0 1.25rem; }
+.menu-header h1 { font-family: var(--serif); font-weight: 600; font-size: 2.2rem; margin: 0; }
+.icon-btn {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 1.2rem;
+}
+.note {
+  font-family: var(--serif);
+  font-size: 1.15rem; line-height: 1.6;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: .75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.note p { margin: 0 0 .75em; }
+.note p:last-child { margin-bottom: 0; }
+.story-list { display: grid; gap: 1rem; }
+.story-card {
+  display: block; width: 100%; text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.4rem 1.25rem;
+  text-decoration: none; color: inherit;
+  transition: transform .15s ease;
+}
+.story-card:active { transform: scale(.985); }
+.story-card h2 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0 0 .35rem; }
+.story-card .blurb {
+  font-family: var(--serif);
+  font-size: 1.08rem; line-height: 1.5;
+  margin: 0 0 .7rem;
+}
+.story-card .meta { color: var(--muted); font-size: 1rem; }
+.story-card .resume { color: var(--accent); font-size: 1rem; margin-top: .5rem; font-weight: 600; }
+.menu-footer { text-align: center; margin-top: 2.5rem; }
+.link-btn { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: .75rem; font-size: .95rem; }
+
+/* ---------- Reader ---------- */
+.toolbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: calc(.5rem + env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) .5rem max(.75rem, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: transform .25s ease;
+}
+.toolbar.tucked { transform: translateY(-110%); }
+.tool-group { display: flex; gap: .4rem; }
+.tool-btn {
+  min-width: 2.9rem; height: 2.75rem; padding: 0 .7rem;
+  border: 1px solid var(--border); border-radius: .6rem;
+  background: var(--surface);
+  font-size: 1.05rem; line-height: 1;
+}
+.tool-btn.back { color: var(--accent); font-weight: 600; }
+.tool-btn:disabled { opacity: .35; }
+.a-small { font-family: var(--serif); font-size: .85em; }
+.a-large { font-family: var(--serif); font-size: 1.2em; }
+.progress { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 11; }
+#progress-bar { height: 100%; width: 0; background: var(--accent); opacity: .7; }
+
+.story {
+  max-width: 36em;
+  margin: 0 auto;
+  padding: 2rem max(1.4rem, env(safe-area-inset-left)) calc(5rem + env(safe-area-inset-bottom));
+  font-family: var(--serif);
+  font-size: calc(1.2rem * var(--reader-scale));
+  line-height: 1.65;
+  overflow-wrap: anywhere;   /* very long words (e.g. drawn-out screams) wrap instead of overflowing */
+  hyphens: manual;
+}
+.story h1 { font-size: 1.9em; font-weight: 600; line-height: 1.2; text-align: center; margin: 1rem 0 .25em; overflow-wrap: normal; }
+.story .byline { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 2.5em; }
+#story-body p { margin: 0; text-indent: 1.5em; }
+#story-body p:first-child,
+#story-body hr + p,
+#story-body p.center + p { text-indent: 0; }
+#story-body p.center { text-align: center; text-indent: 0; margin: 1em 0; }
+#story-body p.message {
+  text-indent: 0;
+  margin: 1em 1.5em;
+  padding-left: 1em;
+  border-left: 3px solid var(--border);
+}
+#story-body hr.scene {
+  border: 0; margin: 1.6em 0; text-align: center; height: auto; overflow: visible;
+}
+#story-body hr.scene::after { content: "* * *"; color: var(--muted); letter-spacing: .5em; }
+/* Preface (author's note before a story) */
+#story-body .preface-title {
+  font-size: .8em; font-weight: 600; text-transform: uppercase; letter-spacing: .15em;
+  text-align: center; color: var(--muted); margin: 0 0 1.2em;
+}
+#story-body p.preface { color: var(--muted); }
+#story-body .preface-title + p { text-indent: 0; }
+#story-body p.signoff { text-align: right; text-indent: 0; color: var(--muted); margin-top: 1.2em; }
+#story-body hr.preface-end {
+  border: 0; border-top: 1px solid var(--border);
+  width: 40%; margin: 2.5em auto 2.5em;
+}
+#story-body hr.preface-end + p { text-indent: 0; }
+.the-end { text-align: center; margin-top: 3em; color: var(--muted); }
+.the-end p { font-style: italic; margin: 0 0 1em; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--text); color: var(--bg);
+  font-family: var(--sans); font-size: .95rem;
+  padding: .5rem 1rem; border-radius: 2rem;
+  z-index: 20; pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .story { padding-top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toolbar, .story-card { transition: none; }
+}

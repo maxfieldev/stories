@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maxfield’s Stories">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+<title>Maxfield’s Stories</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+
+<!-- Password screen -->
+<main id="login" class="screen" hidden>
+  <form id="login-form" class="login-card" autocomplete="on">
+    <h1>Maxfield’s Stories</h1>
+    <p class="muted">Enter the password to read.</p>
+    <!-- Hidden username helps iOS offer to save the password in Keychain. -->
+    <input type="text" name="username" value="Dad" autocomplete="username" hidden>
+    <label for="password" class="visually-hidden">Password</label>
+    <div class="pw-wrap">
+      <input id="password" name="password" type="password" autocomplete="current-password"
+             placeholder="Password" required autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="button" id="pw-toggle" class="pw-toggle" aria-controls="password" aria-pressed="false">Show</button>
+    </div>
+    <button type="submit" id="login-btn">Open</button>
+    <p id="login-error" class="error" role="alert" hidden>That password didn’t work. Check the capital letters and try again.</p>
+  </form>
+</main>
+
+<!-- Story menu -->
+<main id="menu" class="screen" hidden>
+  <div class="menu-inner">
+    <header class="menu-header">
+      <h1>Maxfield’s Stories</h1>
+      <button class="icon-btn" data-action="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+    </header>
+    <section id="note" class="note"></section>
+    <nav id="story-list" class="story-list" aria-label="Stories"></nav>
+    <footer class="menu-footer">
+      <button class="link-btn" data-action="logout">Lock this device</button>
+    </footer>
+  </div>
+</main>
+
+<!-- Reader -->
+<div id="reader" class="screen" hidden>
+  <header class="toolbar" id="toolbar">
+    <button class="tool-btn back" data-action="menu" aria-label="Back to stories">‹ Stories</button>
+    <div class="tool-group">
+      <button class="tool-btn" data-action="smaller" aria-label="Smaller text"><span class="a-small">A</span>−</button>
+      <button class="tool-btn" data-action="larger" aria-label="Larger text"><span class="a-large">A</span>+</button>
+      <button class="tool-btn" data-action="theme" aria-label="Switch light or dark mode" title="Light / dark">◐</button>
+    </div>
+  </header>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+  <article id="story" class="story">
+    <h1 id="story-title"></h1>
+    <p class="byline" id="byline"></p>
+    <div id="story-body"></div>
+    <div class="the-end">
+      <p>The End</p>
+      <button class="link-btn" data-action="menu">Back to stories</button>
+    </div>
+  </article>
+  <div id="size-toast" class="toast" aria-live="polite" hidden></div>
+</div>
+
+<noscript><p style="padding:2rem;font-family:Georgia,serif">This site needs JavaScript turned on to open the stories.</p></noscript>
+
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
